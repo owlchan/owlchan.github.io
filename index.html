@@ -119,5 +119,18 @@ color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7}
 
   <footer>おうるちゃん｜保険を売らない中立なFP<br>Instagram @owlchan0money</footer>
 </div>
+<script>
+/* このページのURLに付いた目印（utm_）を、ブログへのリンクに引き継ぐ */
+(function(){
+  var q=new URLSearchParams(location.search),keys=['utm_source','utm_medium','utm_campaign'];
+  var ok=keys.every(function(k){return /^[\w-]{1,60}$/.test(q.get(k)||'')});
+  if(!ok)return;
+  document.querySelectorAll('a[href^="https://owlchan-money.com/"]').forEach(function(a){
+    var u=new URL(a.href);
+    keys.forEach(function(k){u.searchParams.set(k,q.get(k))});
+    a.href=u.href;
+  });
+})();
+</script>
 </body>
 </html>
